@@ -27,42 +27,50 @@ jobs:
           node-version: 20
 
       - name: Install dependencies
-        run: npm install
+        run: npm ci
 
       - name: Verify Firebase Web App configuration
         env:
-          VITE_FIREBASE_API_KEY: ${{ secrets.VITE_FIREBASE_API_KEY }}
-          VITE_FIREBASE_AUTH_DOMAIN: ${{ secrets.VITE_FIREBASE_AUTH_DOMAIN }}
-          VITE_FIREBASE_PROJECT_ID: ${{ secrets.VITE_FIREBASE_PROJECT_ID }}
-          VITE_FIREBASE_STORAGE_BUCKET: ${{ secrets.VITE_FIREBASE_STORAGE_BUCKET }}
-          VITE_FIREBASE_MESSAGING_SENDER_ID: ${{ secrets.VITE_FIREBASE_MESSAGING_SENDER_ID }}
-          VITE_FIREBASE_APP_ID: ${{ secrets.VITE_FIREBASE_APP_ID }}
+          VITE_FIREBASE_API_KEY: ${{ secrets.VITE_FIREBASE_API_KEY || vars.VITE_FIREBASE_API_KEY }}
+          VITE_FIREBASE_AUTH_DOMAIN: ${{ secrets.VITE_FIREBASE_AUTH_DOMAIN || vars.VITE_FIREBASE_AUTH_DOMAIN }}
+          VITE_FIREBASE_PROJECT_ID: ${{ secrets.VITE_FIREBASE_PROJECT_ID || vars.VITE_FIREBASE_PROJECT_ID }}
+          VITE_FIREBASE_STORAGE_BUCKET: ${{ secrets.VITE_FIREBASE_STORAGE_BUCKET || vars.VITE_FIREBASE_STORAGE_BUCKET }}
+          VITE_FIREBASE_MESSAGING_SENDER_ID: ${{ secrets.VITE_FIREBASE_MESSAGING_SENDER_ID || vars.VITE_FIREBASE_MESSAGING_SENDER_ID }}
+          VITE_FIREBASE_APP_ID: ${{ secrets.VITE_FIREBASE_APP_ID || vars.VITE_FIREBASE_APP_ID }}
         shell: bash
         run: |
+          missing=0
           for key in VITE_FIREBASE_API_KEY VITE_FIREBASE_AUTH_DOMAIN VITE_FIREBASE_PROJECT_ID VITE_FIREBASE_STORAGE_BUCKET VITE_FIREBASE_MESSAGING_SENDER_ID VITE_FIREBASE_APP_ID; do
-            if [ -z "$VITE_FIREBASE_API_KEY" ] || [ -z "$VITE_FIREBASE_AUTH_DOMAIN" ] || [ -z "$VITE_FIREBASE_PROJECT_ID" ] || [ -z "$VITE_FIREBASE_STORAGE_BUCKET" ] || [ -z "$VITE_FIREBASE_MESSAGING_SENDER_ID" ] || [ -z "$VITE_FIREBASE_APP_ID" ]; then echo "::error title=Missing Firebase Web config::One or more VITE_FIREBASE_* repository secrets are missing."; exit 1; fi
+            if [ -z "${!key}" ]; then
+              echo "::error title=Missing Firebase configuration::$key is not set. Add it as a Repository secret or Actions variable."
+              missing=1
+            fi
           done
-          if [ "$VITE_FIREBASE_PROJECT_ID" != "padma-restaurants" ]; then echo "::error title=Wrong Firebase project::VITE_FIREBASE_PROJECT_ID must be padma-restaurants."; exit 1; fi
+          if [ "$missing" -ne 0 ]; then exit 1; fi
+          if [ "$VITE_FIREBASE_PROJECT_ID" != "padma-restaurants" ]; then
+            echo "::error title=Wrong Firebase project::VITE_FIREBASE_PROJECT_ID must be padma-restaurants."
+            exit 1
+          fi
           echo "Firebase Web App configuration is present."
 
       - name: Build website
         env:
-          VITE_FIREBASE_API_KEY: ${{ secrets.VITE_FIREBASE_API_KEY }}
-          VITE_FIREBASE_AUTH_DOMAIN: ${{ secrets.VITE_FIREBASE_AUTH_DOMAIN }}
-          VITE_FIREBASE_PROJECT_ID: ${{ secrets.VITE_FIREBASE_PROJECT_ID }}
-          VITE_FIREBASE_STORAGE_BUCKET: ${{ secrets.VITE_FIREBASE_STORAGE_BUCKET }}
-          VITE_FIREBASE_MESSAGING_SENDER_ID: ${{ secrets.VITE_FIREBASE_MESSAGING_SENDER_ID }}
-          VITE_FIREBASE_APP_ID: ${{ secrets.VITE_FIREBASE_APP_ID }}
+          VITE_FIREBASE_API_KEY: ${{ secrets.VITE_FIREBASE_API_KEY || vars.VITE_FIREBASE_API_KEY }}
+          VITE_FIREBASE_AUTH_DOMAIN: ${{ secrets.VITE_FIREBASE_AUTH_DOMAIN || vars.VITE_FIREBASE_AUTH_DOMAIN }}
+          VITE_FIREBASE_PROJECT_ID: ${{ secrets.VITE_FIREBASE_PROJECT_ID || vars.VITE_FIREBASE_PROJECT_ID }}
+          VITE_FIREBASE_STORAGE_BUCKET: ${{ secrets.VITE_FIREBASE_STORAGE_BUCKET || vars.VITE_FIREBASE_STORAGE_BUCKET }}
+          VITE_FIREBASE_MESSAGING_SENDER_ID: ${{ secrets.VITE_FIREBASE_MESSAGING_SENDER_ID || vars.VITE_FIREBASE_MESSAGING_SENDER_ID }}
+          VITE_FIREBASE_APP_ID: ${{ secrets.VITE_FIREBASE_APP_ID || vars.VITE_FIREBASE_APP_ID }}
         run: npm run build
 
       - name: Verify Firebase deployment secret
         shell: bash
         run: |
           if [ -z "$FIREBASE_SERVICE_ACCOUNT_JSON" ]; then
-            echo "::error title=Missing GitHub Actions secret::Neither FIREBASE_SERVICE_ACCOUNT_PADMA_RESTAURANTS nor the legacy FIREBASE_SERVICE_ACCOUNT_JSON repository secret is available. Add it under Settings > Secrets and variables > Actions > Repository secrets. Paste the complete service-account JSON file as the secret value."
+            echo "::error title=Missing GitHub Actions secret::Add FIREBASE_SERVICE_ACCOUNT_PADMA_RESTAURANTS as a Repository secret containing the complete service-account JSON."
             exit 1
           fi
-          echo "Firebase deployment secret is present."
+          echo "Firebase deployment credential is present."
 
       - name: Authenticate to Google Cloud
         uses: google-github-actions/auth@v2
