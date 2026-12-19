@@ -38,3 +38,26 @@ Before first deployment, create the Firestore database and Storage bucket in Fir
 - Order rules do not verify item prices against the menu. Production totals must be recalculated by a trusted backend before payment or fulfilment.
 - Storage rules allow public image reads and admin-only uploads under `menu/` and `gallery/`.
 - Review rules and test with Firebase Emulator/Rules Playground before production use.
+
+## 7. Add Firebase Web App config to GitHub Actions
+The React application uses Firebase Auth, Firestore, and Storage. Add these six **repository Actions secrets** from Firebase Console → Project settings → General → Your apps → SDK setup and configuration → Config:
+
+- `VITE_FIREBASE_API_KEY`
+- `VITE_FIREBASE_AUTH_DOMAIN`
+- `VITE_FIREBASE_PROJECT_ID` (must be `padma-restaurants`)
+- `VITE_FIREBASE_STORAGE_BUCKET`
+- `VITE_FIREBASE_MESSAGING_SENDER_ID`
+- `VITE_FIREBASE_APP_ID`
+
+The deployment workflow injects these at build time. Do not put the Service Account JSON in any of these fields.
+
+## 8. Enable Authentication and provision the owner
+In Firebase Console → Authentication → Sign-in method, enable Email/Password. Create the owner account under Users, copy its UID, then create Firestore document `admins/{UID}` manually. The app checks this document after sign-in; a normal authenticated user without the allow-list document cannot enter the dashboard.
+
+## 9. Current app features
+- Public menu subscribes to Firestore `menu` documents when the collection contains records; otherwise it shows sample items.
+- Reservation form writes pending reservation records and opens WhatsApp for manual confirmation.
+- Cart checkout asks for customer name and phone, writes a pending order to Firestore, and opens WhatsApp.
+- Admin dashboard uses Firebase Auth and the admins allow-list, listens to menu/orders/reservations, supports menu CRUD, image uploads, availability and order/reservation status updates.
+
+The displayed menu and prices are illustrative, not a verified restaurant menu. Replace them with the actual approved menu before public launch. Online order totals are currently calculated client-side; before taking payments or fulfilling orders, move price validation and total calculation to a trusted backend/Cloud Function and add App Check/abuse controls.
