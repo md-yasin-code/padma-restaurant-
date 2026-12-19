@@ -1,30 +1,43 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
+import { addDoc, collection, onSnapshot, serverTimestamp } from 'firebase/firestore'
+import { db } from './firebase'
 import { ArrowRight, ArrowUpRight, Check, ChefHat, Clock3, Instagram, MapPin, Menu as MenuIcon, Minus, Plus, ShoppingBag, Star, X } from 'lucide-react'
 
 type Dish = { id:number; name:string; bangla:string; description:string; price:number; category:string; image:string; tag?:string }
-const dishes:Dish[] = [
+const demoDishes:Dish[] = [
   {id:1,name:'Kacchi Biryani',bangla:'কাচ্চি বিরিয়ানি',description:'Fragrant basmati rice, tender mutton and our slow-cooked signature spices.',price:320,category:'Signature',image:'https://images.unsplash.com/photo-1563379091339-03246963d96c?w=900&q=85',tag:'Guest favourite'},
   {id:2,name:'Beef Tehari',bangla:'গরুর তেহারি',description:'A comforting Dhaka classic with aromatic rice and richly seasoned beef.',price:240,category:'Signature',image:'https://images.unsplash.com/photo-1512058564366-18510be2db19?w=900&q=85'},
   {id:3,name:'Chicken Roast',bangla:'চিকেন রোস্ট',description:'Golden, gently spiced chicken roast with a silky traditional gravy.',price:190,category:'Main course',image:'https://images.unsplash.com/photo-1598103442097-8b74394b95c6?w=900&q=85'},
   {id:4,name:'Shorshe Ilish',bangla:'সরষে ইলিশ',description:'Hilsa in a fragrant mustard sauce, inspired by the rivers of Bengal.',price:380,category:'Main course',image:'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=900&q=85',tag:'Seasonal'},
   {id:5,name:'Morog Polao',bangla:'মোরগ পোলাও',description:'Delicate aromatic rice served with tender chicken and warm spices.',price:260,category:'Main course',image:'https://images.unsplash.com/photo-1512058564366-18510be2db19?w=900&q=85'},
   {id:6,name:'Firni',bangla:'ফিরনি',description:'Slow-cooked creamy rice pudding finished with nuts and a hint of cardamom.',price:90,category:'Dessert',image:'https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=900&q=85'},
+  {id:7,name:'Beef Kala Bhuna',bangla:'গরুর কালা ভুনা',description:'Slow-braised beef with deep roasted spices and a rich finish.',price:290,category:'Main course',image:'https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=900&q=85'},
+  {id:8,name:'Chicken Biryani',bangla:'চিকেন বিরিয়ানি',description:'Fragrant rice layered with tender chicken and whole spices.',price:220,category:'Rice & Biryani',image:'https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=900&q=85'},
+  {id:9,name:'Plain Polao',bangla:'সাদা পোলাও',description:'Light aromatic rice cooked with ghee and gentle spices.',price:100,category:'Rice & Biryani',image:'https://images.unsplash.com/photo-1512058564366-18510be2db19?w=900&q=85'},
+  {id:10,name:'Chicken Jhal Fry',bangla:'চিকেন ঝাল ফ্রাই',description:'A lively, spicy chicken preparation with onions and green chilli.',price:210,category:'Snacks',image:'https://images.unsplash.com/photo-1603360946369-dc9bb6258143?w=900&q=85'},
+  {id:11,name:'Prawn Malai Curry',bangla:'চিংড়ি মালাইকারি',description:'Prawns in a mellow coconut and spice gravy.',price:350,category:'Fish',image:'https://images.unsplash.com/photo-1625944525533-473f1a3d54e7?w=900&q=85'},
+  {id:12,name:'Rui Fish Curry',bangla:'রুই মাছের ঝোল',description:'Homestyle river fish curry with potatoes and fresh herbs.',price:180,category:'Fish',image:'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=900&q=85'},
+  {id:13,name:'Beef Seekh Kebab',bangla:'বিফ শিক কাবাব',description:'Char-grilled spiced beef kebabs served hot.',price:180,category:'Snacks',image:'https://images.unsplash.com/photo-1529042410759-befb1204b468?w=900&q=85'},
+  {id:14,name:'Jilapi',bangla:'জিলাপি',description:'Crisp, syrup-soaked traditional sweet spirals.',price:50,category:'Dessert',image:'https://images.unsplash.com/photo-1589119908995-c6837fa14848?w=900&q=85'},
+  {id:15,name:'Borhani',bangla:'বোরহানি',description:'A chilled, spiced yogurt drink to accompany a rich meal.',price:60,category:'Drinks',image:'https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=900&q=85'},
+  {id:16,name:'Lassi',bangla:'লাচ্ছি',description:'Cool and creamy traditional yogurt drink.',price:80,category:'Drinks',image:'https://images.unsplash.com/photo-1570197788417-0e82375c9371?w=900&q=85'},
 ]
 const money=(n:number)=>'৳'+n.toLocaleString('bn-BD')
 export default function App(){
- const [category,setCategory]=useState('All')
+ const [dishes,setDishes]=useState<Dish[]>(demoDishes)\n const [category,setCategory]=useState('All')
  const [cart,setCart]=useState<Record<number,number>>({})
  const [cartOpen,setCartOpen]=useState(false)
  const [mobileOpen,setMobileOpen]=useState(false)
  const [notice,setNotice]=useState('')
  const [booking,setBooking]=useState({name:'',phone:'',date:'',time:'',guests:'2'})
- const categories=['All','Signature','Main course','Dessert']
+ const categories=['All','Signature','Main course','Rice & Biryani','Fish','Snacks','Dessert','Drinks']\n useEffect(()=>{if(!db)return;return onSnapshot(collection(db,'menu'),snap=>{if(!snap.empty)setDishes(snap.docs.map(d=>({id:d.id,...d.data()} as Dish)))})},[])
  const visible=useMemo(()=>category==='All'?dishes:dishes.filter(d=>d.category===category),[category])
  const count=Object.values(cart).reduce((a,b)=>a+b,0)
  const total=dishes.reduce((s,d)=>s+d.price*(cart[d.id]||0),0)
  const change=(id:number,delta:number)=>setCart(old=>({...old,[id]:Math.max(0,(old[id]||0)+delta)}))
  const whatsapp=(message:string)=>window.open('https://wa.me/8801892757931?text='+encodeURIComponent(message),'_blank','noopener,noreferrer')
- const submitBooking=(e:React.FormEvent)=>{e.preventDefault();whatsapp(`Hello Padma Restaurant, I'd like to request a table reservation. Name: ${booking.name}; Phone: ${booking.phone}; Date: ${booking.date}; Time: ${booking.time}; Guests: ${booking.guests}.`);setNotice('Your reservation request is ready in WhatsApp. Please send the message to confirm.')}
+ const submitBooking=async(e:React.FormEvent)=>{e.preventDefault();const msg=`Hello Padma Restaurant, I'd like to request a table reservation. Name: ${booking.name}; Phone: ${booking.phone}; Date: ${booking.date}; Time: ${booking.time}; Guests: ${booking.guests}.`;try{if(db)await addDoc(collection(db,'reservations'),{...booking,status:'pending',createdAt:serverTimestamp()});whatsapp(msg);setNotice(db?'Reservation request saved and opened in WhatsApp. It is pending until confirmed.':'Your reservation request is ready in WhatsApp. Please send the message to confirm.')}catch{whatsapp(msg);setNotice('WhatsApp request opened. Online saving was unavailable; please send the message.')}}
+
  const order=()=>whatsapp('Hello Padma Restaurant, I would like to order:\n'+dishes.filter(d=>cart[d.id]).map(d=>`${d.name} × ${cart[d.id]} — ${money(d.price*cart[d.id])}`).join('\n')+`\nTotal: ${money(total)}\nPlease confirm availability and delivery/pickup details.`)
  return <div>
   <div className="topline"><span>GOOD FOOD. GOOD COMPANY. ALWAYS.</span><span><MapPin size={13}/> Muksudpur, Dohar, Dhaka</span></div>
