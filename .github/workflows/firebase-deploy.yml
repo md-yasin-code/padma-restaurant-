@@ -15,6 +15,8 @@ concurrency:
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
+    env:
+      FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_PADMA_RESTAURANTS || secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -27,6 +29,22 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      - name: Verify Firebase Web App configuration
+        env:
+          VITE_FIREBASE_API_KEY: ${{ secrets.VITE_FIREBASE_API_KEY }}
+          VITE_FIREBASE_AUTH_DOMAIN: ${{ secrets.VITE_FIREBASE_AUTH_DOMAIN }}
+          VITE_FIREBASE_PROJECT_ID: ${{ secrets.VITE_FIREBASE_PROJECT_ID }}
+          VITE_FIREBASE_STORAGE_BUCKET: ${{ secrets.VITE_FIREBASE_STORAGE_BUCKET }}
+          VITE_FIREBASE_MESSAGING_SENDER_ID: ${{ secrets.VITE_FIREBASE_MESSAGING_SENDER_ID }}
+          VITE_FIREBASE_APP_ID: ${{ secrets.VITE_FIREBASE_APP_ID }}
+        shell: bash
+        run: |
+          for key in VITE_FIREBASE_API_KEY VITE_FIREBASE_AUTH_DOMAIN VITE_FIREBASE_PROJECT_ID VITE_FIREBASE_STORAGE_BUCKET VITE_FIREBASE_MESSAGING_SENDER_ID VITE_FIREBASE_APP_ID; do
+            if [ -z "\${!key}" ]; then echo "::error title=Missing Firebase Web config::Repository Actions secret $key is missing."; exit 1; fi
+          done
+          if [ "$VITE_FIREBASE_PROJECT_ID" != "padma-restaurants" ]; then echo "::error title=Wrong Firebase project::VITE_FIREBASE_PROJECT_ID must be padma-restaurants."; exit 1; fi
+          echo "Firebase Web App configuration is present."
+
       - name: Build website
         env:
           VITE_FIREBASE_API_KEY: ${{ secrets.VITE_FIREBASE_API_KEY }}
@@ -38,8 +56,6 @@ jobs:
         run: npm run build
 
       - name: Verify Firebase deployment secret
-        env:
-          FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_PADMA_RESTAURANTS }}
         shell: bash
         run: |
           if [ -z "$FIREBASE_SERVICE_ACCOUNT_JSON" ]; then
@@ -51,7 +67,7 @@ jobs:
       - name: Authenticate to Google Cloud
         uses: google-github-actions/auth@v2
         with:
-          credentials_json: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_PADMA_RESTAURANTS }}
+          credentials_json: ${{ env.FIREBASE_SERVICE_ACCOUNT_JSON }}
 
       - name: Deploy Firebase Hosting, Firestore and Storage rules
         run: npx --yes firebase-tools deploy --project padma-restaurants --only hosting,firestore:rules,storage
