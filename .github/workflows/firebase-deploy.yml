@@ -40,7 +40,7 @@ jobs:
         shell: bash
         run: |
           for key in VITE_FIREBASE_API_KEY VITE_FIREBASE_AUTH_DOMAIN VITE_FIREBASE_PROJECT_ID VITE_FIREBASE_STORAGE_BUCKET VITE_FIREBASE_MESSAGING_SENDER_ID VITE_FIREBASE_APP_ID; do
-            if [ -z "\${!key}" ]; then echo "::error title=Missing Firebase Web config::Repository Actions secret $key is missing."; exit 1; fi
+            if [ -z "$VITE_FIREBASE_API_KEY" ] || [ -z "$VITE_FIREBASE_AUTH_DOMAIN" ] || [ -z "$VITE_FIREBASE_PROJECT_ID" ] || [ -z "$VITE_FIREBASE_STORAGE_BUCKET" ] || [ -z "$VITE_FIREBASE_MESSAGING_SENDER_ID" ] || [ -z "$VITE_FIREBASE_APP_ID" ]; then echo "::error title=Missing Firebase Web config::One or more VITE_FIREBASE_* repository secrets are missing."; exit 1; fi
           done
           if [ "$VITE_FIREBASE_PROJECT_ID" != "padma-restaurants" ]; then echo "::error title=Wrong Firebase project::VITE_FIREBASE_PROJECT_ID must be padma-restaurants."; exit 1; fi
           echo "Firebase Web App configuration is present."
@@ -59,7 +59,7 @@ jobs:
         shell: bash
         run: |
           if [ -z "$FIREBASE_SERVICE_ACCOUNT_JSON" ]; then
-            echo "::error title=Missing GitHub Actions secret::The repository secret FIREBASE_SERVICE_ACCOUNT_PADMA_RESTAURANTS is empty or unavailable. Add it under Settings > Secrets and variables > Actions > Repository secrets. Paste the complete service-account JSON file as the secret value."
+            echo "::error title=Missing GitHub Actions secret::Neither FIREBASE_SERVICE_ACCOUNT_PADMA_RESTAURANTS nor the legacy FIREBASE_SERVICE_ACCOUNT_JSON repository secret is available. Add it under Settings > Secrets and variables > Actions > Repository secrets. Paste the complete service-account JSON file as the secret value."
             exit 1
           fi
           echo "Firebase deployment secret is present."
