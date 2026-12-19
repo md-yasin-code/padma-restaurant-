@@ -30,6 +30,17 @@ jobs:
       - name: Build website
         run: npm run build
 
+      - name: Verify Firebase deployment secret
+        env:
+          FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_PADMA_RESTAURANTS }}
+        shell: bash
+        run: |
+          if [ -z "$FIREBASE_SERVICE_ACCOUNT_JSON" ]; then
+            echo "::error title=Missing GitHub Actions secret::The repository secret FIREBASE_SERVICE_ACCOUNT_PADMA_RESTAURANTS is empty or unavailable. Add it under Settings > Secrets and variables > Actions > Repository secrets. Paste the complete service-account JSON file as the secret value."
+            exit 1
+          fi
+          echo "Firebase deployment secret is present."
+
       - name: Authenticate to Google Cloud
         uses: google-github-actions/auth@v2
         with:
