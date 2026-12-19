@@ -3,7 +3,7 @@ import { addDoc, collection, onSnapshot, serverTimestamp } from 'firebase/firest
 import { db } from './firebase'
 import { ArrowRight, ArrowUpRight, Check, ChefHat, Clock3, Instagram, MapPin, Menu as MenuIcon, Minus, Plus, ShoppingBag, Star, X } from 'lucide-react'
 
-type Dish = { id:number; name:string; bangla:string; description:string; price:number; category:string; image:string; tag?:string }
+type Dish = { id:number|string; name:string; bangla:string; description:string; price:number; category:string; image:string; tag?:string }
 const demoDishes:Dish[] = [
   {id:1,name:'Kacchi Biryani',bangla:'কাচ্চি বিরিয়ানি',description:'Fragrant basmati rice, tender mutton and our slow-cooked signature spices.',price:320,category:'Signature',image:'https://images.unsplash.com/photo-1563379091339-03246963d96c?w=900&q=85',tag:'Guest favourite'},
   {id:2,name:'Beef Tehari',bangla:'গরুর তেহারি',description:'A comforting Dhaka classic with aromatic rice and richly seasoned beef.',price:240,category:'Signature',image:'https://images.unsplash.com/photo-1512058564366-18510be2db19?w=900&q=85'},
@@ -25,7 +25,7 @@ const demoDishes:Dish[] = [
 const money=(n:number)=>'৳'+n.toLocaleString('bn-BD')
 export default function App(){
  const [dishes,setDishes]=useState<Dish[]>(demoDishes)\n const [category,setCategory]=useState('All')
- const [cart,setCart]=useState<Record<number,number>>({})
+ const [cart,setCart]=useState<Record<string,number>>({})
  const [cartOpen,setCartOpen]=useState(false)
  const [mobileOpen,setMobileOpen]=useState(false)
  const [notice,setNotice]=useState('')
@@ -34,11 +34,11 @@ export default function App(){
  const visible=useMemo(()=>category==='All'?dishes:dishes.filter(d=>d.category===category),[category])
  const count=Object.values(cart).reduce((a,b)=>a+b,0)
  const total=dishes.reduce((s,d)=>s+d.price*(cart[d.id]||0),0)
- const change=(id:number,delta:number)=>setCart(old=>({...old,[id]:Math.max(0,(old[id]||0)+delta)}))
+ const change=(id:number|string,delta:number)=>setCart(old=>({...old,[id]:Math.max(0,(old[id]||0)+delta)}))
  const whatsapp=(message:string)=>window.open('https://wa.me/8801892757931?text='+encodeURIComponent(message),'_blank','noopener,noreferrer')
  const submitBooking=async(e:React.FormEvent)=>{e.preventDefault();const msg=`Hello Padma Restaurant, I'd like to request a table reservation. Name: ${booking.name}; Phone: ${booking.phone}; Date: ${booking.date}; Time: ${booking.time}; Guests: ${booking.guests}.`;try{if(db)await addDoc(collection(db,'reservations'),{...booking,status:'pending',createdAt:serverTimestamp()});whatsapp(msg);setNotice(db?'Reservation request saved and opened in WhatsApp. It is pending until confirmed.':'Your reservation request is ready in WhatsApp. Please send the message to confirm.')}catch{whatsapp(msg);setNotice('WhatsApp request opened. Online saving was unavailable; please send the message.')}}
 
- const order=()=>whatsapp('Hello Padma Restaurant, I would like to order:\n'+dishes.filter(d=>cart[d.id]).map(d=>`${d.name} × ${cart[d.id]} — ${money(d.price*cart[d.id])}`).join('\n')+`\nTotal: ${money(total)}\nPlease confirm availability and delivery/pickup details.`)
+ const order=async()=>{const customerName=window.prompt('Your name for this order');if(!customerName)return;const phone=window.prompt('Your phone number');if(!phone)return;const items=dishes.filter(d=>cart[d.id]).map(d=>({id:String(d.id),name:d.name,price:d.price,quantity:cart[d.id]}));const message='Hello Padma Restaurant, I would like to order:\\n'+items.map(d=>`${d.name} × ${d.quantity} — ${money(d.price*d.quantity)}`).join('\\n')+`\\nCustomer: ${customerName}\\nPhone: ${phone}\\nTotal: ${money(total)}`;try{if(db)await addDoc(collection(db,'orders'),{customerName,phone,items,total,status:'pending',createdAt:serverTimestamp()})}catch{}whatsapp(message)}
  return <div>
   <div className="topline"><span>GOOD FOOD. GOOD COMPANY. ALWAYS.</span><span><MapPin size={13}/> Muksudpur, Dohar, Dhaka</span></div>
   <header className="header"><a className="brand" href="#"><span className="brand-mark">প</span><span>PADMA<small>RESTAURANT</small></span></a>
