@@ -24,13 +24,15 @@ const demoDishes:Dish[] = [
 ]
 const money=(n:number)=>'৳'+n.toLocaleString('bn-BD')
 export default function App(){
- const [dishes,setDishes]=useState<Dish[]>(demoDishes)\n const [category,setCategory]=useState('All')
+ const [dishes,setDishes]=useState<Dish[]>(demoDishes)
+ const [category,setCategory]=useState('All')
  const [cart,setCart]=useState<Record<string,number>>({})
  const [cartOpen,setCartOpen]=useState(false)
  const [mobileOpen,setMobileOpen]=useState(false)
  const [notice,setNotice]=useState('')
  const [booking,setBooking]=useState({name:'',phone:'',date:'',time:'',guests:'2'})
- const categories=['All','Signature','Main course','Rice & Biryani','Fish','Snacks','Dessert','Drinks']\n useEffect(()=>{if(!db)return;return onSnapshot(collection(db,'menu'),snap=>{if(!snap.empty)setDishes(snap.docs.map(d=>({id:d.id,...d.data()} as Dish)))})},[])
+ const categories=['All','Signature','Main course','Rice & Biryani','Fish','Snacks','Dessert','Drinks']
+ useEffect(()=>{if(!db)return;return onSnapshot(collection(db,'menu'),snap=>{if(!snap.empty)setDishes(snap.docs.map(d=>({id:d.id,...d.data()} as Dish)))})},[])
  const visible=useMemo(()=>category==='All'?dishes:dishes.filter(d=>d.category===category),[category])
  const count=Object.values(cart).reduce((a,b)=>a+b,0)
  const total=dishes.reduce((s,d)=>s+d.price*(cart[d.id]||0),0)
