@@ -1,14 +1,217 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#14251d" />
-    <meta name="description" content="Padma Restaurant — thoughtful Bangladeshi flavours, warm hospitality and memorable moments in Muksudpur, Dohar." />
-    <title>Padma Restaurant | A Taste of Home</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-  </head>
-  <body><div id="root"></div><script type="module" src="/src/main.tsx"></script></body>
+<head>
+<meta charset="utf-8">
+<title>Padma Restaurant – Authentic Bengali Dining in Dohar</title>
+<meta name="claude:search" content="Padma Restaurant in Muksudpur, Dohar, Dhaka. A dark glassmorphism restaurant website with a hero slideshow, a scroll-driven horizontal image gallery, a full menu with cart and online ordering, table reservations, and an admin dashboard for orders, bookings and menu items.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Manrope:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#06120f;--ink:#f2f6f4;--mut:#9db5ae;--gl:rgba(255,255,255,.07);--gb:rgba(255,255,255,.16);--gold:#f2b24b;--jade:#14b8a0;--f:'Manrope',system-ui,sans-serif;--d:'Fraunces',Georgia,serif;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;scroll-padding-top:calc(84px + env(safe-area-inset-top,0px))}
+body{font:16px/1.65 var(--f);background:var(--bg);color:var(--ink);overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:60}
+h1,h2,h3{font-family:var(--d);font-weight:600;line-height:1.1}h2{font-size:clamp(2rem,5.5vw,3.4rem);margin-bottom:12px}
+a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
+#bg{position:fixed;inset:0;z-index:-1;overflow:hidden}.o{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;transform:translateY(calc(var(--sy,0) * -.1px))}
+.o:nth-child(1){width:46vw;height:46vw;background:#0f9d8a;top:-10vw;left:-8vw}.o:nth-child(2){width:38vw;height:38vw;background:#f2a93b;top:40vh;right:-10vw;opacity:.4}.o:nth-child(3){width:34vw;height:34vw;background:#e2563b;bottom:-8vw;left:30vw;opacity:.35}
+.glass{background:var(--gl);border:1px solid var(--gb);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);border-radius:26px;box-shadow:0 20px 50px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.2)}
+.w{max-width:1140px;margin:auto;padding:0 20px}section{padding:84px 0}.sub{color:var(--mut);max-width:54ch;margin-bottom:28px}
+nav{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:min(1100px,calc(100% - 24px));z-index:50;display:flex;align-items:center;gap:6px;padding:8px 10px 8px 20px;border-radius:99px}
+.logo{font:600 1.3rem var(--d);text-decoration:none;margin-right:auto}.logo span{color:var(--gold)}
+nav a.l{text-decoration:none;padding:8px 14px;border-radius:99px;color:var(--mut);font-size:.92rem}nav a.l:hover{color:var(--ink);background:var(--gl)}
+.ib{background:var(--gl);border:1px solid var(--gb);border-radius:50%;width:42px;height:42px;cursor:pointer;position:relative;font-size:1.05rem}
+.ib b{position:absolute;top:-5px;right:-5px;background:var(--gold);color:#1b1305;border-radius:99px;font-size:.7rem;min-width:20px;height:20px;line-height:20px;text-align:center}
+@media(max-width:820px){nav a.l{display:none}}
+.btn{background:linear-gradient(135deg,#f6c162,#e8962e);color:#1b1305;border:0;border-radius:99px;padding:13px 28px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block;transition:transform .2s,box-shadow .2s;box-shadow:0 8px 24px rgba(242,178,75,.3)}.btn:hover{transform:translateY(-2px)}
+.btn.o2{background:var(--gl);color:var(--ink);border:1px solid var(--gb);box-shadow:none}.btn.sm{padding:7px 18px;font-size:.88rem}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.hero{min-height:min(820px,100svh);display:flex;align-items:center;padding:110px 0 50px}.hero .w{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center}@media(max-width:860px){.hero .w{grid-template-columns:1fr}}
+.hero h1{font-size:clamp(2.8rem,8vw,5.4rem);margin-bottom:18px}.hero p{color:var(--mut);max-width:44ch;margin-bottom:26px;font-size:1.05rem}
+.hs{position:relative;aspect-ratio:1;max-width:480px;width:100%;margin:auto;padding:0}.hsl{position:absolute;inset:0;opacity:0;transform:scale(.92) rotate(-4deg);transition:opacity .9s,transform 1.2s;display:grid;place-items:center}.hsl.on{opacity:1;transform:none}
+.hsl svg,.hsl img,.sl svg,.sl img,.card svg,.card img{width:100%;height:100%;object-fit:cover;display:block}.hsl svg{width:88%;height:88%;filter:drop-shadow(0 30px 30px rgba(0,0,0,.5))}
+.cap{position:absolute;left:14px;bottom:14px;padding:10px 18px;border-radius:99px;display:flex;gap:12px;align-items:center}.cap span{color:var(--gold);font-weight:700}
+.dots{display:flex;gap:8px;margin-top:22px}.dots i{width:28px;height:4px;border-radius:9px;background:var(--gb);cursor:pointer}.dots i.on{background:var(--gold)}
+.chips{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.chips div{padding:12px 20px;border-radius:18px}.chips b{display:block;font:600 1.5rem var(--d);color:var(--gold)}.chips small{color:var(--mut)}
+#gal{position:relative;padding:0}.stk{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:26px}
+.stk .w{width:100%}.trk{display:flex;gap:28px;padding:0 max(20px,calc((100vw - 1100px)/2));width:max-content;will-change:transform}
+.sl{flex:0 0 min(74vw,430px);padding:14px 14px 22px;transition:transform .2s,opacity .2s}.sl .im{aspect-ratio:1/1;border-radius:18px;overflow:hidden;background:radial-gradient(circle at 30% 20%,rgba(255,255,255,.14),rgba(0,0,0,.25));display:grid;place-items:center}.sl .im svg{width:90%;height:90%;filter:drop-shadow(0 20px 20px rgba(0,0,0,.45))}
+.sl .tx{padding:16px 8px 0;display:flex;justify-content:space-between;align-items:end;gap:10px}.sl h3{font-size:1.5rem}.sl small{color:var(--mut)}
+.pr{height:4px;background:var(--gl);border-radius:9px;max-width:300px;overflow:hidden}.pr i{display:block;height:100%;width:0;background:var(--gold)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:14px}.tabs button,.chip{border:1px solid var(--gb);background:var(--gl);border-radius:99px;padding:8px 20px;cursor:pointer;white-space:nowrap}.tabs button.on,.chip.on{background:var(--gold);color:#1b1305;border-color:var(--gold);font-weight:700}
+input,select,textarea{background:rgba(255,255,255,.07);border:1px solid var(--gb);border-radius:14px;padding:11px 15px;width:100%}input::placeholder,textarea::placeholder{color:var(--mut)}option{color:#111}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}.bar input{flex:1;min-width:200px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+.card{display:flex;flex-direction:column;overflow:hidden;transition:transform .25s}.card:hover{transform:translateY(-6px)}.card.off{opacity:.5}
+.card .im{aspect-ratio:1;background:radial-gradient(circle at 30% 20%,rgba(255,255,255,.14),rgba(0,0,0,.25));display:grid;place-items:center}.card .im svg{width:86%;height:86%;filter:drop-shadow(0 14px 14px rgba(0,0,0,.45))}
+.bd{padding:16px 20px 20px;display:flex;flex-direction:column;flex:1}.bd p{color:var(--mut);font-size:.9rem;flex:1;margin:4px 0 14px}.row{display:flex;justify-content:space-between;align-items:center;gap:8px}.row b{font:600 1.25rem var(--d);color:var(--gold)}.tag{color:#ff8a7a;font-size:.85rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:start}@media(max-width:860px){.two{grid-template-columns:1fr}}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:14px}.feat div{padding:20px}.feat span{font-size:1.8rem}.feat p{color:var(--mut);font-size:.9rem}
+.car{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 18px}.car .glass{flex:0 0 min(86vw,360px);padding:24px;scroll-snap-align:start}.car p{margin-bottom:14px}.car small{color:var(--gold)}
+form.f{display:grid;gap:10px;padding:26px}.f2{display:grid;grid-template-columns:1fr 1fr;gap:10px}label{font-size:.85rem;color:var(--mut)}
+footer{padding:50px 0 30px;border-top:1px solid var(--gb)}footer .w{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}footer small,.cr{color:var(--mut)}.cr{text-align:center;margin-top:28px;font-size:.85rem}
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;background:#25d366;border-radius:50%;width:56px;height:56px;display:grid;place-items:center;font-size:1.5rem;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:70;display:none}.ov.on{display:block}
+.dr{position:fixed;top:0;right:0;bottom:0;width:min(430px,100%);background:rgba(10,28,24,.82);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);border-left:1px solid var(--gb);z-index:71;transform:translateX(105%);transition:transform .35s;padding:calc(18px + env(safe-area-inset-top,0px)) 20px calc(18px + env(safe-area-inset-bottom,0px));overflow-y:auto}.dr.on{transform:none}
+.ci{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--gb)}.ci .th{width:52px;height:52px;border-radius:14px;background:var(--gl);flex:none}.ci>div:nth-child(2){flex:1}.q{display:flex;gap:8px;align-items:center}.q button{width:28px;height:28px;border-radius:50%;border:1px solid var(--gb);background:var(--gl);cursor:pointer}
+.tot{display:grid;gap:4px;padding:14px 0}.tot div{display:flex;justify-content:space-between}.tot .g{font:600 1.3rem var(--d);color:var(--gold)}
+#adm{position:fixed;inset:0;background:var(--bg);z-index:80;overflow:auto;display:none;padding:calc(16px + env(safe-area-inset-top,0px)) 18px calc(24px + env(safe-area-inset-bottom,0px))}#adm.on{display:block}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}.kp div{padding:16px;border-radius:18px}.kp b{display:block;font:600 1.6rem var(--d);color:var(--gold)}
+.tb{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{padding:10px;border-bottom:1px solid var(--gb);text-align:left;vertical-align:top}th{color:var(--mut);font-weight:500}select.s{width:auto;padding:5px 10px}
+.toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:#06120f;padding:10px 22px;border-radius:99px;z-index:100;display:none;font-weight:600}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="bg"><div class="o"></div><div class="o"></div><div class="o"></div></div>
+<nav class="glass">
+<a class="logo" href="#top">Padma<span>.</span></a>
+<a class="l" href="#gal">Gallery</a><a class="l" href="#menu">Menu</a><a class="l" href="#about">About</a><a class="l" href="#reserve">Reserve</a><a class="l" href="#contact">Contact</a>
+<button class="ib" id="adb" aria-label="Admin dashboard">⚙</button>
+<button class="ib" id="cb" aria-label="Open cart">🛒<b id="cn">0</b></button>
+</nav>
+
+<main id="top">
+<section class="hero"><div class="w"><div>
+<h1>Where the river meets the table.</h1>
+<p>Hilsa, biryani and slow-cooked curries, made fresh every day in Muksudpur, Dohar. Order online or reserve a table for tonight.</p>
+<a class="btn" href="#menu">Order now</a> <a class="btn o2" href="#reserve">Book a table</a>
+<div class="dots" id="hd"></div>
+<div class="chips"><div class="glass"><b>4.8★</b><small>Guest rating</small></div><div class="glass"><b>30 min</b><small>Avg. delivery</small></div><div class="glass"><b>50+</b><small>Dishes</small></div></div>
+</div><div class="hs glass" id="hs"></div></div></section>
+
+<section id="gal"><div class="stk"><div class="w"><h2>Follow the flavour.</h2><p class="sub" style="margin:0 0 10px">Keep scrolling and our signature plates slide past, one by one.</p><div class="pr"><i id="pb"></i></div></div><div class="trk" id="trk"></div></div></section>
+
+<section id="menu"><div class="w">
+<h2>The menu.</h2><p class="sub">Pick your favourites, add them to the cart and order for delivery, pickup or dine-in.</p>
+<div class="bar"><input id="sq" type="search" placeholder="Search dishes…" aria-label="Search dishes"><button class="chip" id="vg">Vegetarian only</button></div>
+<div class="tabs" id="tabs"></div><div class="grid" id="grid"></div></div></section>
+
+<section id="about"><div class="w two"><div>
+<h2>A kitchen with a river in its memory.</h2>
+<p class="sub">We cook the way Bangladeshi families do: fresh fish from the Padma, hand-ground spices and patience. Every plate is made to order, so nothing waits under a lamp.</p>
+<div class="glass" style="padding:24px"><p>“The hilsa bhapa tasted exactly like my grandmother’s. We drove an hour just for dinner.”</p><small style="color:var(--gold)">Rahim U., Dhaka</small></div></div>
+<div class="feat"><div class="glass"><span>🐟</span><h3>Fresh daily</h3><p>River fish and farm vegetables.</p></div><div class="glass"><span>🛵</span><h3>Fast delivery</h3><p>Across Muksudpur and nearby.</p></div><div class="glass"><span>🧼</span><h3>Spotless kitchen</h3><p>Checked every single shift.</p></div><div class="glass"><span>👨‍👩‍👧</span><h3>Family hall</h3><p>Seats for parties up to 40.</p></div></div></div></section>
+
+<section><div class="w"><h2>Guests, in their words.</h2><br><div class="car">
+<div class="glass"><p>“The kacchi was soft, fragrant and piping hot on arrival.”</p><small>Nusrat J.</small></div>
+<div class="glass"><p>“Great family space and friendly staff. Order the mishti doi.”</p><small>Tanvir A.</small></div>
+<div class="glass"><p>“I ordered on my phone and the food came in 25 minutes.”</p><small>Sadia M.</small></div>
+<div class="glass"><p>“Best prawn malaikari outside Dhaka city, honestly.”</p><small>Imran H.</small></div></div></div></section>
+
+<section id="reserve"><div class="w two"><div><h2>Reserve a table.</h2><p class="sub">Choose a date and time. We confirm every booking on WhatsApp within minutes.</p>
+<div class="glass" style="padding:22px"><b>Opening hours</b><p style="color:var(--mut)">Daily 10:00 AM – 11:00 PM<br>Friday 12:00 PM – 11:30 PM</p></div></div>
+<form class="f glass" id="rf"><input name="name" placeholder="Your name" required><input name="phone" type="tel" placeholder="Phone number" required>
+<div class="f2"><div><label>Date</label><input name="date" type="date" required></div><div><label>Time</label><input name="time" type="time" value="19:00" required></div></div>
+<div><label>Guests</label><select name="guests"></select></div><textarea name="note" rows="2" placeholder="Special request (optional)"></textarea>
+<button class="btn" type="submit">Reserve table</button><div id="rm"></div></form></div></section>
+
+<section id="contact"><div class="w two"><div><h2>Find us.</h2>
+<p class="sub">📍 Muksudpur, Dohar, Dhaka – 1333<br>📞 <a href="tel:+8801892757931">018-9275-7931</a> (WhatsApp)<br>✉️ <a href="mailto:mohammad.yasin.dev@gmail.com">mohammad.yasin.dev@gmail.com</a></p>
+<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Muksudpur+Dohar+Dhaka+1333">Open in Maps</a></div>
+<form class="f glass" id="cf"><input name="n" placeholder="Your name" required><textarea name="m" rows="3" placeholder="Your message" required></textarea><button class="btn">Send on WhatsApp</button></form></div></section>
+</main>
+
+<footer><div class="w"><div><h3>Padma Restaurant</h3><small>Authentic Bengali flavours, served with care.</small></div><div><b>Hours</b><br><small>Daily 10 AM – 11 PM</small></div><div><b>Contact</b><br><small>018-9275-7931<br>Muksudpur, Dohar, Dhaka 1333</small></div></div><div class="cr">© 2026 Padma Restaurant. All rights reserved.</div></footer>
+
+<a class="fab" href="https://wa.me/8801892757931" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">💬</a>
+<div class="ov" id="ov"></div>
+<aside class="dr" id="dr" aria-label="Cart"><div class="row"><h2 style="margin:0;font-size:1.8rem">Your cart</h2><button class="ib" id="cx" aria-label="Close cart">✕</button></div><div id="cart"></div></aside>
+<div id="adm"><div class="row"><h2 style="margin:0">Admin dashboard</h2><button class="btn sm o2" id="ax">Close</button></div><div id="ab"></div></div>
+<div class="toast" id="ts"></div>
+
+<script type="module">
+import { initializeApp, getApps } from 'firebase/app';
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from 'firebase/auth';
+import {
+  getFirestore, collection, doc, getDoc, onSnapshot, addDoc, setDoc,
+  updateDoc, deleteDoc, serverTimestamp, query, orderBy
+} from 'firebase/firestore';
+
+const $=s=>document.querySelector(s), $$=(s,f)=>document.querySelectorAll(s).forEach(f), P=n=>'৳'+Number(n||0).toLocaleString('en-US');
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const WA='8801892757931';
+const firebaseConfig={
+ apiKey:import.meta.env.VITE_FIREBASE_API_KEY,
+ authDomain:import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
+ projectId:import.meta.env.VITE_FIREBASE_PROJECT_ID,
+ messagingSenderId:import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
+ appId:import.meta.env.VITE_FIREBASE_APP_ID
+};
+const firebaseReady=Object.values(firebaseConfig).every(Boolean);
+let auth=null,db=null;
+if(firebaseReady){const app=getApps()[0]||initializeApp(firebaseConfig);auth=getAuth(app);db=getFirestore(app)}
+const SEED=`1|Hilsa Bhapa|Seafood|650|f|f6d28a,c9822f,4caf6a|Steamed hilsa in mustard paste with green chilli.|0
+2|Prawn Malaikari|Seafood|520|m|ffc89a,e07a3d,fff4d6|Tiger prawns in a creamy coconut gravy.|0
+3|Kacchi Biryani|Biryani & Rice|380|m|fff0c2,e8a63c,c0392b|Dhaka-style mutton biryani with potato and egg.|0
+4|Chicken Roast Polao|Biryani & Rice|290|m|fff3d6,d9a14a,8bc34a|Fragrant polao with sweet-spiced roast chicken.|0
+5|Beef Bhuna|Grill & Mains|420|m|c97b4a,6b2f1a,f2c14e|Slow-cooked beef in a deep, dark masala.|0
+6|Mutton Rezala|Grill & Mains|450|m|fffaf0,e9d9b8,d9a14a|Mild, creamy and rich, best with naan.|0
+7|Chicken Tikka|Grill & Mains|280|m|ff9a5a,c2410c,a3e635|Charcoal-grilled, yoghurt-marinated chicken.|0
+8|Begun Bhorta Platter|Starters|180|m|cbd5a0,6b7a3a,ef4444|Smoked aubergine mash with rice and dal.|1
+9|Vegetable Samosa|Starters|60|m|f6d28a,c98a2b,4caf6a|Crisp pastry with spiced potato filling.|1
+10|Fuchka Platter|Starters|90|m|f3d9a4,b5651d,4caf6a|Tangy tamarind water and chickpea filling.|1
+11|Mishti Doi|Desserts|80|s|fff3c4,e0a954,8b5a2b|Clay-pot sweet yoghurt, set overnight.|1
+12|Rasmalai|Desserts|120|s|fffdf5,f3e3b5,f2b24b|Soft cheese discs in saffron milk.|1
+13|Borhani|Drinks|70|g|f1f7e8,b9d98a,2f9e6a|Spiced mint yoghurt, the biryani’s best friend.|1
+14|Mango Lassi|Drinks|110|g|ffe08a,f59e0b,ffffff|Chilled mango and yoghurt blend.|1
+15|Milk Tea|Drinks|40|g|e8c9a0,a66a35,ffffff|Strong milk tea, Bengali style.|1
+16|Fresh Lime Soda|Drinks|80|g|eaffd0,9be15d,ffffff|Sweet or salty, your choice.|1`.split('\n').map(l=>{const a=l.split('|');return{id:a[0],n:a[1],c:a[2],p:+a[3],t:a[4],k:a[5].split(',').map(x=>'#'+x),d:a[6],v:a[7]==='1',a:true,img:''}});
+let MENU=[...SEED],cart={},cat='All',qs='',vo=false,orders=[],reservations=[],settings={restaurantName:'Padma Restaurant',phone:'018-9275-7931',email:'mohammad.yasin.dev@gmail.com',address:'Muksudpur, Dohar, Dhaka 1333',openingHours:'Daily 10:00 AM – 11:00 PM',deliveryFee:60,minimumOrder:0,acceptingOrders:true};
+let adminUser=null,isAdmin=false,adminTab='Overview',unsubs=[];
+const toast=m=>{const t=$('#ts');t.textContent=m;t.style.display='block';clearTimeout(t._t);t._t=setTimeout(()=>t.style.display='none',2600)};
+const byId=id=>MENU.find(m=>String(m.id)===String(id));
+const SH={m:g=>`<path d="M70 150c0-45 35-70 80-70s82 28 80 70c-3 38-38 58-80 58s-80-18-80-58z" fill="${g}"/>`,f:g=>`<ellipse cx="135" cy="148" rx="82" ry="44" fill="${g}"/><path d="M208 148l52-40v80z" fill="${g}"/><circle cx="92" cy="136" r="6" fill="#111"/>`,g:g=>`<path d="M104 78h92l-12 142h-68z" fill="${g}"/><path d="M162 40l20 60" stroke="#fff" stroke-width="7" stroke-linecap="round"/>`,s:g=>`<circle cx="150" cy="148" r="74" fill="#f4eee2"/><circle cx="150" cy="148" r="58" fill="${g}"/>`};
+function art(i){if(i.img)return`<img src="${esc(i.img)}" alt="${esc(i.n)}" loading="lazy">`;let s=Number(i.id)*977||977,r=n=>{s=(s*9301+49297)%233280;return s/233280*n},[a,b,c]=i.k||['#f6d28a','#c9822f','#4caf6a'],d='';for(let x=0;x<28;x++)d+=`<circle cx="${80+r(140)}" cy="${90+r(110)}" r="${2+r(5)}" fill="${x%3?c:'#fff'}" opacity="${(.4+r(.5)).toFixed(2)}"/>`;return`<svg viewBox="0 0 300 300" role="img" aria-label="${esc(i.n)}"><defs><radialGradient id="g${esc(i.id)}" cx=".38" cy=".3"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></radialGradient><radialGradient id="p${esc(i.id)}"><stop offset=".62" stop-color="#fff"/><stop offset="1" stop-color="#c3d0cc"/></radialGradient><filter id="bl"><feGaussianBlur stdDeviation="7"/></filter></defs><ellipse cx="150" cy="268" rx="104" ry="13" opacity=".4" filter="url(#bl)"/><circle cx="150" cy="148" r="128" fill="url(#p${esc(i.id)})"/><circle cx="150" cy="148" r="106" fill="none" stroke="#aebdb8" stroke-width="2"/>${SH[i.t||'m'](`url(#g${esc(i.id)})`)}<ellipse cx="124" cy="116" rx="36" ry="14" fill="#fff" opacity=".22"/>${d}</svg>`}
+function dbDish(d){return{id:d.id,n:d.name||d.n,c:d.category||d.c,p:Number(d.price??d.p??0),t:'m',k:['#f6d28a','#c9822f','#4caf6a'],d:d.description||d.d||'',v:!!d.vegetarian,a:d.available!==false,img:d.image||d.img||''}}
+function renderSettings(){const phone=esc(settings.phone);$$('#contact a[href^="tel:"]',a=>a.href='tel:'+phone.replace(/[^+0-9]/g,''));$('#contact').querySelector('.sub').innerHTML=`📍 ${esc(settings.address)}<br>📞 <a href="tel:${phone.replace(/[^+0-9]/g,'')}">${phone}</a> (WhatsApp)<br>✉️ <a href="mailto:${esc(settings.email)}">${esc(settings.email)}</a>`;const reserveText=$('#reserve .glass p');if(reserveText)reserveText.textContent=settings.openingHours}
+function menuSnapshot(){if(!db)return;return onSnapshot(collection(db,'menu'),snap=>{if(snap.empty){MENU=[...SEED]}else{MENU=snap.docs.map(d=>dbDish({id:d.id,...d.data()}))}tabs();menu();rc();rebuildHero();size();sc()},err=>{console.error(err);toast('Menu could not be loaded. Showing starter menu.')})}
+function settingsSnapshot(){if(!db)return;return onSnapshot(doc(db,'settings','public'),snap=>{if(snap.exists())settings={...settings,...snap.data()};renderSettings()},()=>{})}
+function rebuildHero(){const H=[1,3,7,11].map(id=>byId(id)).filter(Boolean);if(!H.length)return;$('#hs').innerHTML=H.map((i,k)=>`<div class="hsl ${k?'':'on'}">${art(i)}<div class="cap glass"><b>${esc(i.n)}</b><span>${P(i.p)}</span></div></div>`).join('');$('#hd').innerHTML=H.map((_,k)=>`<i class="${k?'':'on'}" data-k="${k}"></i>`).join('');cur=0;$$('#hd i',e=>e.onclick=()=>go(+e.dataset.k))}
+let cur=0;function go(k){const n=$$('.hsl',()=>{});const count=$$('.hsl',()=>{});const total=document.querySelectorAll('.hsl').length;if(!total)return;cur=(k+total)%total;$$('.hsl',(e,x)=>e.classList.toggle('on',x===cur));$$('#hd i',(e,x)=>e.classList.toggle('on',x===cur))}
+let slideTimer=setInterval(()=>go(cur+1),4500);
+const GI=[1,3,2,7,12,14];function gallery(){const tr=$('#trk');tr.innerHTML=GI.map(id=>byId(id)).filter(Boolean).map(i=>`<div class="sl glass"><div class="im">${art(i)}</div><div class="tx"><div><h3>${esc(i.n)}</h3><small>${esc(i.d)}</small></div><button class="btn sm" data-a="${esc(i.id)}">${P(i.p)} +</button></div></div>`).join('');bind();size();sc()}
+function size(){const gs=$('#gal'),tr=$('#trk');if(gs&&tr)gs.style.height=(Math.max(0,tr.scrollWidth-innerWidth)+innerHeight)+'px'}
+function sc(){const gs=$('#gal'),tr=$('#trk');if(!gs||!tr)return;const r=gs.getBoundingClientRect(),h=Math.max(1,gs.offsetHeight-innerHeight),p=Math.min(1,Math.max(0,-r.top/h));tr.style.transform=`translateX(${-p*Math.max(0,tr.scrollWidth-innerWidth)}px)`;$('#pb').style.width=p*100+'%';$$('.sl',e=>{const b=e.getBoundingClientRect(),d=Math.min(1,Math.abs(b.left+b.width/2-innerWidth/2)/innerWidth);e.style.transform=`scale(${1-d*.14}) rotate(${((b.left+b.width/2-innerWidth/2)/innerWidth*4).toFixed(2)}deg)`;e.style.opacity=1-d*.5})}
+addEventListener('scroll',sc,{passive:true});addEventListener('resize',()=>{size();sc()});
+function tabs(){const cs=['All',...new Set(MENU.map(i=>i.c))];$('#tabs').innerHTML=cs.map(c=>`<button class="${c===cat?'on':''}" data-c="${esc(c)}">${esc(c)}</button>`).join('');$$('#tabs button',b=>b.onclick=()=>{cat=b.dataset.c;tabs();menu()})}
+function menu(){const l=MENU.filter(i=>(cat==='All'||i.c===cat)&&(!vo||i.v)&&(i.n+' '+i.d).toLowerCase().includes(qs));$('#grid').innerHTML=l.map(i=>`<article class="card glass ${i.a?'':'off'}"><div class="im">${art(i)}</div><div class="bd"><h3>${esc(i.n)}</h3><p>${esc(i.d)}${i.v?' · Vegetarian':''}</p><div class="row"><b>${P(i.p)}</b>${i.a?`<button class="btn sm" data-a="${esc(i.id)}">Add +</button>`:'<span class="tag">Sold out</span>'}</div></div></article>`).join('')||'<p class="sub">No dishes match your search. Try a different word.</p>';bind()}
+function bind(){$$('[data-a]',b=>b.onclick=()=>add(b.dataset.a))}
+$('#sq').oninput=e=>{qs=e.target.value.toLowerCase();menu()};$('#vg').onclick=e=>{vo=!vo;e.target.classList.toggle('on',vo);menu()};
+function add(id,d=1){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];rc();if(d>0)toast('Added to cart')}
+const sums=()=>{const it=Object.keys(cart).map(id=>{const m=byId(id);return m&&{...m,q:cart[id]}}).filter(Boolean),sub=it.reduce((s,i)=>s+i.p*i.q,0),type=document.querySelector('#of select[name=type]')?.value||'delivery',fee=type==='delivery'&&sub&&sub<1500?Number(settings.deliveryFee??60):0;return{it,sub,fee,tot:sub+fee}};
+function rc(){const s=sums();$('#cn').textContent=s.it.reduce((a,i)=>a+i.q,0);$('#cart').innerHTML=!s.it.length?'<p class="sub" style="margin-top:20px">Your cart is empty. Add something delicious from the menu.</p>':s.it.map(i=>`<div class="ci"><div class="th">${art(i)}</div><div><b>${esc(i.n)}</b><br><small style="color:var(--mut)">${P(i.p)}</small></div><div class="q"><button data-d="-1" data-i="${esc(i.id)}" aria-label="Remove one">−</button>${i.q}<button data-d="1" data-i="${esc(i.id)}" aria-label="Add one">+</button></div></div>`).join('')+`<div class="tot"><div><span>Subtotal</span><span>${P(s.sub)}</span></div><div><span>Delivery (free above ৳1,500)</span><span>${P(s.fee)}</span></div><div class="g"><span>Total</span><span>${P(s.tot)}</span></div></div><form class="f" id="of" style="padding:0"><input name="name" maxlength="100" placeholder="Your name" required><input name="phone" type="tel" minlength="7" maxlength="20" placeholder="Phone number" required><select name="type"><option value="delivery">Delivery</option><option value="pickup">Pickup</option><option value="dine-in">Dine-in</option></select><textarea name="addr" maxlength="500" rows="2" placeholder="Delivery address or table note"></textarea><button class="btn" ${!settings.acceptingOrders?'disabled':''}>${settings.acceptingOrders?'Place order':'Ordering paused'}</button><small style="color:var(--mut)">Cash on delivery or pickup. Restaurant confirms your request.</small></form>`;$$('.q button',b=>b.onclick=()=>add(b.dataset.i,+b.dataset.d));const f=$('#of');if(f){const typ=f.querySelector('select[name=type]');typ.onchange=()=>{const z=sums();const totalBox=$('#cart .tot');if(totalBox)totalBox.innerHTML=`<div><span>Subtotal</span><span>${P(z.sub)}</span></div><div><span>Delivery (free above ৳1,500)</span><span>${P(z.fee)}</span></div><div class="g"><span>Total</span><span>${P(z.tot)}</span></div>`}}if(f)f.onsubmit=async e=>{e.preventDefault();if(!db)return toast('Online orders are not configured.');if(!settings.acceptingOrders)return toast('Online ordering is paused.');const d=Object.fromEntries(new FormData(f));if(d.type==='delivery'&&!d.addr.trim())return toast('Please add your delivery address');const latest=sums();if(!latest.it.length)return;const o={customerName:d.name.trim(),phone:d.phone.trim(),orderType:d.type==='dine-in'?'pickup':d.type,address:d.addr.trim(),paymentMethod:'cash',items:latest.it.map(i=>({id:String(i.id),name:i.n,price:i.p,quantity:i.q})),total:latest.tot,status:'pending',createdAt:serverTimestamp()};const button=f.querySelector('button');button.disabled=true;button.textContent='Submitting…';try{const ref=await addDoc(collection(db,'orders'),o);cart={};rc();$('#cart').innerHTML=`<div style="text-align:center;padding:36px 0"><div style="font-size:3.5rem">✅</div><h2>Order request received</h2><p class="sub" style="margin:8px auto 20px">Reference <b>${esc(ref.id.slice(-8).toUpperCase())}</b>. The restaurant will contact you to confirm.</p><a class="btn" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent('Order reference: '+ref.id+'\nCustomer: '+o.customerName+'\nPhone: '+o.phone+'\nTotal: '+o.total)}">Message on WhatsApp</a></div>`;$('#cn').textContent=0}catch(err){console.error(err);toast(err.code==='permission-denied'?'Order could not be accepted. Please contact the restaurant.':'Order submission failed. Please try again.');button.disabled=false;button.textContent='Place order'}}}
+$('#cb').onclick=()=>dr(1);$('#cx').onclick=$('#ov').onclick=()=>dr(0);const dr=on=>{$('#ov').classList.toggle('on',on);$('#dr').classList.toggle('on',on)};
+const gsel=$('#rf').guests;for(let i=1;i<=20;i++)gsel.add(new Option(i+(i>1?' guests':' guest'),String(i)));const dt=$('#rf').date;dt.min=dt.value=new Date().toISOString().slice(0,10);
+$('#rf').onsubmit=async e=>{e.preventDefault();if(!db)return toast('Reservation service is not configured.');const d=Object.fromEntries(new FormData(e.target));const r={name:d.name.trim(),phone:d.phone.trim(),date:d.date,time:d.time,guests:String(d.guests),status:'pending',createdAt:serverTimestamp()};const b=e.target.querySelector('button');b.disabled=true;b.textContent='Sending…';try{const ref=await addDoc(collection(db,'reservations'),r);e.target.reset();dt.value=dt.min;$('#rm').textContent='✓ Request '+ref.id.slice(-8).toUpperCase()+' received. We will contact you to confirm.'}catch(err){console.error(err);$('#rm').textContent='Could not submit. Please call or WhatsApp the restaurant.'}finally{b.disabled=false;b.textContent='Reserve table'}};
+$('#cf').onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));window.open(`https://wa.me/${WA}?text=${encodeURIComponent(d.n+': '+d.m)}`,'_blank','noopener')};
+
+/* Secure Firebase administrator access */
+$('#adb').onclick=()=>{$('#adm').classList.add('on');renderAdmin()};
+$('#ax').onclick=()=>{$('#adm').classList.remove('on')};
+function stopAdminFeeds(){unsubs.forEach(fn=>fn());unsubs=[]}
+function startAdminFeeds(){if(!db||!isAdmin)return;stopAdminFeeds();unsubs.push(onSnapshot(query(collection(db,'orders'),orderBy('createdAt','desc')),s=>{orders=s.docs.map(d=>({id:d.id,...d.data()}));renderAdmin()},e=>adminError(e)));unsubs.push(onSnapshot(query(collection(db,'reservations'),orderBy('createdAt','desc')),s=>{reservations=s.docs.map(d=>({id:d.id,...d.data()}));renderAdmin()},e=>adminError(e)))}
+function adminError(e){console.error(e);$('#ab').insertAdjacentHTML('afterbegin',`<p class="tag">Firebase: ${esc(e.message)}</p>`)}
+if(auth)onAuthStateChanged(auth,async user=>{adminUser=user;if(!user){isAdmin=false;stopAdminFeeds();if($('#adm').classList.contains('on'))renderAdmin();return}try{const snap=await getDoc(doc(db,'admins',user.uid));isAdmin=snap.exists()&&snap.data().active!==false;if(isAdmin)startAdminFeeds();else stopAdminFeeds()}catch(e){isAdmin=false;console.error(e)}if($('#adm').classList.contains('on'))renderAdmin()});
+function adminLogin(){return`<form class="f glass" id="lf" style="max-width:390px;margin:38px auto"><h3>Admin sign in</h3><p class="sub">Use the Firebase Authentication email and password account assigned to an administrator.</p><input name="email" type="email" placeholder="Admin email" required><input name="password" type="password" placeholder="Password" required><button class="btn" ${firebaseReady?'':'disabled'}>Sign in securely</button><small id="le" class="tag"></small></form>`}
+function adminTabs(){return`<div class="tabs" style="margin-top:14px">${['Overview','Orders','Reservations','Menu'].map(t=>`<button class="${t===adminTab?'on':''}" data-t="${t}">${t}</button>`).join('')}</div>`}
+function renderAdmin(){if(!firebaseReady){$('#ab').innerHTML='<p class="sub">Firebase configuration is missing from this build.</p>';return}if(!adminUser){$('#ab').innerHTML=adminLogin();const f=$('#lf');f.onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f));const b=f.querySelector('button');b.disabled=true;b.textContent='Signing in…';try{await signInWithEmailAndPassword(auth,d.email,d.password);const s=await getDoc(doc(db,'admins',auth.currentUser.uid));if(!s.exists()||s.data().active===false){await signOut(auth);$('#le').textContent='This account is not authorized as a restaurant administrator.'}}catch(err){$('#le').textContent=err.code==='auth/invalid-credential'?'Email or password is incorrect.':err.message}finally{if(f.isConnected){b.disabled=false;b.textContent='Sign in securely'}}};return}if(!isAdmin){$('#ab').innerHTML=`<p class="tag" style="margin:35px">This Firebase account is not on the admin allow-list. Ask the owner to add admins/${esc(adminUser.uid)} in Firestore.</p><button class="btn o2" id="logout">Sign out</button>`;$('#logout').onclick=()=>signOut(auth);return}
+let h=adminTabs();if(adminTab==='Overview'){const revenue=orders.filter(o=>!['cancelled','Cancelled'].includes(o.status)).reduce((a,o)=>a+Number(o.total||0),0);h+=`<div class="kp"><div class="glass"><b>${MENU.length}</b>Menu items</div><div class="glass"><b>${orders.filter(o=>o.status==='pending').length}</b>Pending orders</div><div class="glass"><b>${reservations.filter(o=>o.status==='pending').length}</b>Pending reservations</div><div class="glass"><b>${P(revenue)}</b>Order value</div></div><h3>Recent orders</h3>${orders.slice(0,8).map(o=>`<p class="glass" style="padding:12px;margin:8px 0">${esc(o.customerName)} · ${esc(o.phone)} · ${P(o.total)} · ${esc(o.status)}</p>`).join('')||'<p class="sub">No orders yet.</p>'}`}
+if(adminTab==='Orders')h+=`<div class="tb glass"><table><tr><th>Customer</th><th>Items</th><th>Total</th><th>Status</th></tr>${orders.map(o=>`<tr><td>${esc(o.customerName)}<br><small>${esc(o.phone)} · ${esc(o.orderType)}<br>${esc(o.address||'')}</small></td><td>${(o.items||[]).map(i=>esc(i.quantity)+' × '+esc(i.name)).join('<br>')}</td><td>${P(o.total)}</td><td><select class="s" data-order="${esc(o.id)}">${['pending','confirmed','preparing','ready','completed','cancelled'].map(v=>`<option ${v===o.status?'selected':''}>${v}</option>`).join('')}</select></td></tr>`).join('')||'<tr><td colspan="4">No orders yet.</td></tr>'}</table></div>`;
+if(adminTab==='Reservations')h+=`<div class="tb glass"><table><tr><th>Guest</th><th>When</th><th>Status</th></tr>${reservations.map(r=>`<tr><td>${esc(r.name)}<br><small>${esc(r.phone)} · ${esc(r.guests)} guests</small></td><td>${esc(r.date)} ${esc(r.time)}</td><td><select class="s" data-res="${esc(r.id)}">${['pending','confirmed','seated','cancelled'].map(v=>`<option ${v===r.status?'selected':''}>${v}</option>`).join('')}</select></td></tr>`).join('')||'<tr><td colspan="3">No reservations yet.</td></tr>'}</table></div>`;
+if(adminTab==='Menu')h+=`<form class="f glass" id="mf" style="margin:14px 0"><h3>Add menu item</h3><input name="name" placeholder="Dish name" required maxlength="100"><input name="category" placeholder="Category" required maxlength="50"><input name="price" type="number" min="1" max="100000" placeholder="Price (৳)" required><input name="image" type="url" placeholder="HTTPS image URL (optional)"><textarea name="description" rows="2" maxlength="500" placeholder="Description"></textarea><button class="btn">Save to Firestore</button><button class="btn o2" type="button" id="seed">Publish starter menu (${SEED.length} items)</button><small id="me" class="tag"></small></form><div class="tb glass"><table><tr><th>Dish</th><th>Price</th><th>Available</th><th>Action</th></tr>${MENU.map(i=>`<tr><td>${esc(i.n)}<br><small>${esc(i.c)}</small></td><td>${P(i.p)}</td><td><input type="checkbox" data-avail="${esc(i.id)}" ${i.a?'checked':''}></td><td><button class="btn sm o2" data-delete="${esc(i.id)}">Delete</button></td></tr>`).join('')}</table></div>`;
+$('#ab').innerHTML=h;$$('[data-t]',b=>b.onclick=()=>{adminTab=b.dataset.t;renderAdmin()});
+$$('[data-order]',s=>s.onchange=async()=>{try{await updateDoc(doc(db,'orders',s.dataset.order),{status:s.value,updatedAt:serverTimestamp()})}catch(e){toast('Could not update order status');console.error(e)}});
+$$('[data-res]',s=>s.onchange=async()=>{try{await updateDoc(doc(db,'reservations',s.dataset.res),{status:s.value,updatedAt:serverTimestamp()})}catch(e){toast('Could not update reservation');console.error(e)}});
+$$('[data-avail]',i=>i.onchange=async()=>{try{await updateDoc(doc(db,'menu',String(i.dataset.avail)),{available:i.checked,updatedAt:serverTimestamp()})}catch(e){toast('Could not update menu item');i.checked=!i.checked}});
+$$('[data-delete]',b=>b.onclick=async()=>{if(!confirm('Delete this menu item?'))return;try{await deleteDoc(doc(db,'menu',String(b.dataset.delete)))}catch(e){toast('Could not delete item')}});
+const mf=$('#mf');if(mf)mf.onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(mf));const b=mf.querySelector('button');b.disabled=true;try{await addDoc(collection(db,'menu'),{name:d.name.trim(),category:d.category.trim(),price:Number(d.price),image:d.image.trim(),description:d.description.trim(),available:true,featured:false,createdAt:serverTimestamp()});mf.reset();toast('Menu item saved')}catch(err){$('#me').textContent='Save failed: '+err.message}finally{b.disabled=false}};
+const seed=$('#seed');if(seed)seed.onclick=async()=>{if(!confirm('Publish all starter dishes to Firestore?'))return;seed.disabled=true;try{for(const item of SEED){await setDoc(doc(db,'menu',String(item.id)),{name:item.n,category:item.c,price:item.p,image:item.img,description:item.d,available:item.a,featured:[1,3,7,11].includes(Number(item.id)),vegetarian:item.v},{merge:true})}toast('Starter menu published')}catch(e){$('#me').textContent='Could not publish: '+e.message}finally{seed.disabled=false}}}
+$('#ax').addEventListener('click',()=>{stopAdminFeeds()});
+/* Initial UI and live Firebase listeners */
+tabs();menu();rc();rebuildHero();gallery();renderSettings();
+let menuUnsub=null,settingsUnsub=null;
+if(db){menuUnsub=menuSnapshot();settingsUnsub=settingsSnapshot()}else{toast('Firebase configuration missing: ordering and reservations are disabled')}
+</script>
+</body>
 </html>
