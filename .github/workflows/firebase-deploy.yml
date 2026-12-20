@@ -112,7 +112,10 @@ jobs:
           NODE
 
       - name: Build website
+        env:
+          VITE_CLOUDINARY_CLOUD_NAME: ${{ secrets.CLOUDINARY_CLOUD_NAME }}
+          VITE_CLOUDINARY_UPLOAD_PRESET: ${{ secrets.CLOUDINARY_UPLOAD_PRESET }}
         run: npm run build
 
-      - name: Deploy Firebase Hosting, Firestore and Storage rules
+      - name: Deploy Firebase Hosting
         run: firebase deploy --project padma-restaurants --only hosting --non-interactive
