@@ -79,13 +79,21 @@ jobs:
           node --input-type=module <<'NODE'
           import fs from 'node:fs';
           const raw = JSON.parse(fs.readFileSync('/tmp/firebase-sdk.json','utf8'));
-          const cfg = raw.result ?? raw;
           const required = ['apiKey','authDomain','projectId','storageBucket','messagingSenderId','appId'];
-          for (const key of required) {
-            if (!cfg[key]) {
-              console.error('Firebase SDK config is missing:', key);
-              process.exit(1);
-            }
+          const candidates = [];
+          const seen = new Set();
+          function visit(value, depth = 0) {
+            if (!value || typeof value !== 'object' || depth > 8 || seen.has(value)) return;
+            seen.add(value);
+            if (required.some(key => Object.hasOwn(value, key))) candidates.push(value);
+            for (const child of Object.values(value)) visit(child, depth + 1);
+          }
+          visit(raw);
+          const cfg = candidates.find(value => required.every(key => typeof value[key] === 'string' && value[key].length > 0));
+          if (!cfg) {
+            console.error('Could not locate complete Firebase Web SDK config in CLI response. Top-level keys:', Object.keys(raw ?? {}).join(', '));
+            console.error('Nested response structure keys:', candidates.map(value => Object.keys(value).join(', ')).join(' | '));
+            process.exit(1);
           }
           if (cfg.projectId !== 'padma-restaurants') {
             console.error('Firebase SDK config belongs to unexpected project:', cfg.projectId);
