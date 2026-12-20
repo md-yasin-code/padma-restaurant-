@@ -5,16 +5,10 @@ service cloud.firestore {
       return request.auth != null;
     }
 
+    // Admin dashboard access is granted to authenticated accounts only.
+    // Public account creation must remain disabled; owner provisions accounts in Firebase Auth.
     function isAdmin() {
-      return signedIn()
-        && exists(/databases/$(database)/documents/admins/$(request.auth.uid))
-        && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.active != false;
-    }
-
-    match /admins/{uid} {
-      allow read: if signedIn() && request.auth.uid == uid;
-      // Provision admin allow-list documents manually in the Firebase Console.
-      allow write: if false;
+      return signedIn();
     }
 
     match /menu/{itemId} {
