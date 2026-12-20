@@ -7,7 +7,8 @@ service cloud.firestore {
 
     function isAdmin() {
       return signedIn()
-        && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+        && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.active != false;
     }
 
     match /admins/{uid} {
@@ -39,7 +40,8 @@ service cloud.firestore {
         && request.resource.data.items.size() <= 30
         && request.resource.data.total is number
         && request.resource.data.total >= 0
-        && request.resource.data.orderType in ['pickup', 'delivery']
+        && request.resource.data.total <= 500000
+        && request.resource.data.orderType in ['pickup', 'delivery', 'dine-in']
         && request.resource.data.address is string
         && request.resource.data.address.size() <= 500
         && (request.resource.data.orderType != 'delivery' || request.resource.data.address.size() > 5)
