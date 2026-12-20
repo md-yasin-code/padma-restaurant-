@@ -54,17 +54,26 @@ jobs:
           import fs from 'node:fs';
           const raw = JSON.parse(fs.readFileSync('/tmp/firebase-apps.json','utf8'));
           const apps = raw.result ?? raw;
-          if (!Array.isArray(apps) || apps.length === 0) {
-            console.error('No Firebase Web App is registered. Register a Web App in Firebase Console first.');
+          if (!Array.isArray(apps)) {
+            console.error('Unexpected Firebase CLI response while listing Web Apps.');
             process.exit(1);
           }
-          const app = apps.find(x => x.displayName === 'Padma Restaurant Website') ?? apps[0];
-          if (!app.appId) {
-            console.error('Could not identify Firebase Web App ID from Firebase CLI output.');
+          let app = apps.find(x => x.displayName === 'Padma Restaurant Website') ?? apps[0];
+          if (!app) {
+            console.log('No Web App exists; creating Padma Restaurant Website automatically.');
+            const { execFileSync } = await import('node:child_process');
+            execFileSync('firebase', ['apps:create','WEB','Padma Restaurant Website','--project','padma-restaurants','--json'], { stdio: 'inherit' });
+            const createdRaw = JSON.parse(fs.readFileSync('/tmp/firebase-apps.json','utf8'));
+            const refreshedRaw = JSON.parse(execFileSync('firebase', ['apps:list','WEB','--project','padma-restaurants','--json'], { encoding: 'utf8' }));
+            const refreshed = refreshedRaw.result ?? refreshedRaw;
+            app = refreshed.find(x => x.displayName === 'Padma Restaurant Website') ?? refreshed[0];
+          }
+          if (!app?.appId) {
+            console.error('Firebase Web App could not be created or identified. Check Service Account Firebase Management permissions.');
             process.exit(1);
           }
           fs.writeFileSync('/tmp/firebase-web-app-id', app.appId);
-          console.log('Found Firebase Web App:', app.displayName ?? app.appId);
+          console.log('Using Firebase Web App:', app.displayName ?? app.appId);
           NODE
           firebase apps:sdkconfig WEB "$(cat /tmp/firebase-web-app-id)" --project padma-restaurants --json > /tmp/firebase-sdk.json
           node --input-type=module <<'NODE'
