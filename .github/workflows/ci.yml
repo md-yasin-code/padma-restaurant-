@@ -1,0 +1,27 @@
+name: Padma Restaurant CI
+on:
+  push:
+    branches-ignore: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: TypeScript and production build
+        env:
+          VITE_FIREBASE_API_KEY: ci-placeholder-key
+          VITE_FIREBASE_AUTH_DOMAIN: padma-restaurants.firebaseapp.com
+          VITE_FIREBASE_PROJECT_ID: padma-restaurants
+          VITE_FIREBASE_STORAGE_BUCKET: padma-restaurants.firebasestorage.app
+          VITE_FIREBASE_MESSAGING_SENDER_ID: 897110688810
+          VITE_FIREBASE_APP_ID: 1:897110688810:web:337fbd5f0cba4efe396f53
+        run: npm run build
