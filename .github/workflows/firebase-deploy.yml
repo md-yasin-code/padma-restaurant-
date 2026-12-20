@@ -25,57 +25,79 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
+          cache: npm
+          cache-dependency-path: package-lock.json
 
       - name: Install dependencies
         run: npm install --no-audit --no-fund
 
-      - name: Verify Firebase Web App configuration
-        env:
-          VITE_FIREBASE_API_KEY: ${{ secrets.VITE_FIREBASE_API_KEY || vars.VITE_FIREBASE_API_KEY }}
-          VITE_FIREBASE_AUTH_DOMAIN: ${{ secrets.VITE_FIREBASE_AUTH_DOMAIN || vars.VITE_FIREBASE_AUTH_DOMAIN }}
-          VITE_FIREBASE_PROJECT_ID: ${{ secrets.VITE_FIREBASE_PROJECT_ID || vars.VITE_FIREBASE_PROJECT_ID }}
-          VITE_FIREBASE_STORAGE_BUCKET: ${{ secrets.VITE_FIREBASE_STORAGE_BUCKET || vars.VITE_FIREBASE_STORAGE_BUCKET }}
-          VITE_FIREBASE_MESSAGING_SENDER_ID: ${{ secrets.VITE_FIREBASE_MESSAGING_SENDER_ID || vars.VITE_FIREBASE_MESSAGING_SENDER_ID }}
-          VITE_FIREBASE_APP_ID: ${{ secrets.VITE_FIREBASE_APP_ID || vars.VITE_FIREBASE_APP_ID }}
-        shell: bash
-        run: |
-          missing=0
-          for key in VITE_FIREBASE_API_KEY VITE_FIREBASE_AUTH_DOMAIN VITE_FIREBASE_PROJECT_ID VITE_FIREBASE_STORAGE_BUCKET VITE_FIREBASE_MESSAGING_SENDER_ID VITE_FIREBASE_APP_ID; do
-            if [ -z "${!key}" ]; then
-              echo "::error title=Missing Firebase configuration::$key is not set. Add it as a Repository secret or Actions variable."
-              missing=1
-            fi
-          done
-          if [ "$missing" -ne 0 ]; then exit 1; fi
-          if [ "$VITE_FIREBASE_PROJECT_ID" != "padma-restaurants" ]; then
-            echo "::error title=Wrong Firebase project::VITE_FIREBASE_PROJECT_ID must be padma-restaurants."
-            exit 1
-          fi
-          echo "Firebase Web App configuration is present."
-
-      - name: Build website
-        env:
-          VITE_FIREBASE_API_KEY: ${{ secrets.VITE_FIREBASE_API_KEY || vars.VITE_FIREBASE_API_KEY }}
-          VITE_FIREBASE_AUTH_DOMAIN: ${{ secrets.VITE_FIREBASE_AUTH_DOMAIN || vars.VITE_FIREBASE_AUTH_DOMAIN }}
-          VITE_FIREBASE_PROJECT_ID: ${{ secrets.VITE_FIREBASE_PROJECT_ID || vars.VITE_FIREBASE_PROJECT_ID }}
-          VITE_FIREBASE_STORAGE_BUCKET: ${{ secrets.VITE_FIREBASE_STORAGE_BUCKET || vars.VITE_FIREBASE_STORAGE_BUCKET }}
-          VITE_FIREBASE_MESSAGING_SENDER_ID: ${{ secrets.VITE_FIREBASE_MESSAGING_SENDER_ID || vars.VITE_FIREBASE_MESSAGING_SENDER_ID }}
-          VITE_FIREBASE_APP_ID: ${{ secrets.VITE_FIREBASE_APP_ID || vars.VITE_FIREBASE_APP_ID }}
-        run: npm run build
-
-      - name: Verify Firebase deployment secret
+      - name: Verify Firebase deployment credential
         shell: bash
         run: |
           if [ -z "$FIREBASE_SERVICE_ACCOUNT_JSON" ]; then
-            echo "::error title=Missing GitHub Actions secret::Add FIREBASE_SERVICE_ACCOUNT_PADMA_RESTAURANTS as a Repository secret containing the complete service-account JSON."
+            echo "::error title=Missing deployment credential::Add FIREBASE_SERVICE_ACCOUNT_PADMA_RESTAURANTS in Repository secrets. Web config values can be retrieved automatically after Google authentication."
             exit 1
           fi
-          echo "Firebase deployment credential is present."
 
       - name: Authenticate to Google Cloud
         uses: google-github-actions/auth@v2
         with:
           credentials_json: ${{ env.FIREBASE_SERVICE_ACCOUNT_JSON }}
 
+      - name: Set up Firebase CLI
+        run: npm install --global firebase-tools
+
+      - name: Retrieve Firebase Web App configuration
+        shell: bash
+        run: |
+          set -euo pipefail
+          firebase apps:list WEB --project padma-restaurants --json > /tmp/firebase-apps.json
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const raw = JSON.parse(fs.readFileSync('/tmp/firebase-apps.json','utf8'));
+          const apps = raw.result ?? raw;
+          if (!Array.isArray(apps) || apps.length === 0) {
+            console.error('No Firebase Web App is registered. Register a Web App in Firebase Console first.');
+            process.exit(1);
+          }
+          const app = apps.find(x => x.displayName === 'Padma Restaurant Website') ?? apps[0];
+          if (!app.appId) {
+            console.error('Could not identify Firebase Web App ID from Firebase CLI output.');
+            process.exit(1);
+          }
+          fs.writeFileSync('/tmp/firebase-web-app-id', app.appId);
+          console.log('Found Firebase Web App:', app.displayName ?? app.appId);
+          NODE
+          firebase apps:sdkconfig WEB "$(cat /tmp/firebase-web-app-id)" --project padma-restaurants --json > /tmp/firebase-sdk.json
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const raw = JSON.parse(fs.readFileSync('/tmp/firebase-sdk.json','utf8'));
+          const cfg = raw.result ?? raw;
+          const required = ['apiKey','authDomain','projectId','storageBucket','messagingSenderId','appId'];
+          for (const key of required) {
+            if (!cfg[key]) {
+              console.error('Firebase SDK config is missing:', key);
+              process.exit(1);
+            }
+          }
+          if (cfg.projectId !== 'padma-restaurants') {
+            console.error('Firebase SDK config belongs to unexpected project:', cfg.projectId);
+            process.exit(1);
+          }
+          const env = [
+            'VITE_FIREBASE_API_KEY='+cfg.apiKey,
+            'VITE_FIREBASE_AUTH_DOMAIN='+cfg.authDomain,
+            'VITE_FIREBASE_PROJECT_ID='+cfg.projectId,
+            'VITE_FIREBASE_STORAGE_BUCKET='+cfg.storageBucket,
+            'VITE_FIREBASE_MESSAGING_SENDER_ID='+cfg.messagingSenderId,
+            'VITE_FIREBASE_APP_ID='+cfg.appId
+          ].join('\\n')+'\\n';
+          fs.writeFileSync('.env.production', env, {mode:0o600});
+          console.log('Firebase Web App configuration retrieved and validated.');
+          NODE
+
+      - name: Build website
+        run: npm run build
+
       - name: Deploy Firebase Hosting, Firestore and Storage rules
-        run: npx --yes firebase-tools deploy --project padma-restaurants --only hosting,firestore:rules,storage
+        run: firebase deploy --project padma-restaurants --only hosting,firestore:rules,storage --non-interactive
