@@ -35,3 +35,14 @@ Configure the `VITE_FIREBASE_*` values in `.env.local` (see `.env.example`). Clo
 - The website currently records cash orders only; it does not process online payments.
 - Order totals are calculated in the browser and should be independently verified by staff before fulfilment. For online payment or automated fulfilment, move price calculation/order creation to a trusted server endpoint.
 - Do not commit Firebase service-account JSON or Cloudinary API secrets. Only the Cloudinary cloud name and unsigned upload preset may be exposed to the browser.
+
+
+## Standalone administration
+- Open `/admin.html` for the separate administrator page. The public website no longer embeds its admin dashboard.
+- Admin sign-in uses Firebase Authentication Email/Password; create administrator accounts manually in Firebase Console and keep public account creation disabled.
+- The admin console includes live menu, order, reservation, customer and restaurant settings views, plus an invoice register. Invoices can be printed or saved as PDF and include a Code 128 invoice barcode and a QR code linking to the current website origin.
+- Order status changes are reflected in the invoice register. Invoice numbers are derived from the immutable Firestore order document ID.
+
+## Build verification
+- `npm run build` builds both the public `index.html` site and the standalone `admin.html` entry point.
+- GitHub Actions CI validates TypeScript and the Vite production build on pushed branches.
