@@ -58,7 +58,11 @@ jobs:
             console.error('Unexpected Firebase CLI response while listing Web Apps.');
             process.exit(1);
           }
-          let app = apps.find(x => x.displayName === 'Padma Restaurant Website') ?? apps[0];
+          let app = apps.find(x => x.appId === '1:897110688810:web:337fbd5f0cba4efe396f53');
+          if (!app) {
+            console.error('The expected Padma Restaurant Firebase Web App ID was not found. Refusing to deploy with another app configuration.');
+            process.exit(1);
+          }
           if (!app) {
             console.log('No Web App exists; creating Padma Restaurant Website automatically.');
             const { execFileSync } = await import('node:child_process');
