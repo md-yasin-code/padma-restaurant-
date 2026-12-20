@@ -63,15 +63,6 @@ jobs:
             console.error('The expected Padma Restaurant Firebase Web App ID was not found. Refusing to deploy with another app configuration.');
             process.exit(1);
           }
-          if (!app) {
-            console.log('No Web App exists; creating Padma Restaurant Website automatically.');
-            const { execFileSync } = await import('node:child_process');
-            execFileSync('firebase', ['apps:create','WEB','Padma Restaurant Website','--project','padma-restaurants','--json'], { stdio: 'inherit' });
-            const createdRaw = JSON.parse(fs.readFileSync('/tmp/firebase-apps.json','utf8'));
-            const refreshedRaw = JSON.parse(execFileSync('firebase', ['apps:list','WEB','--project','padma-restaurants','--json'], { encoding: 'utf8' }));
-            const refreshed = refreshedRaw.result ?? refreshedRaw;
-            app = refreshed.find(x => x.displayName === 'Padma Restaurant Website') ?? refreshed[0];
-          }
           if (!app?.appId) {
             console.error('Firebase Web App could not be created or identified. Check Service Account Firebase Management permissions.');
             process.exit(1);
