@@ -89,7 +89,7 @@ jobs:
             'VITE_FIREBASE_STORAGE_BUCKET='+cfg.storageBucket,
             'VITE_FIREBASE_MESSAGING_SENDER_ID='+cfg.messagingSenderId,
             'VITE_FIREBASE_APP_ID='+cfg.appId
-          ].join('\\n')+'\\n';
+          ].join('\n')+'\n';
           fs.writeFileSync('.env.production', env, {mode:0o600});
           console.log('Firebase Web App configuration retrieved and validated.');
           NODE
