@@ -3,7 +3,7 @@
 A responsive, mobile-first Bengali restaurant website for Padma Restaurant, Muksudpur, Dohar, Bangladesh.
 
 ## Frontend
-- Original dark glassmorphism restaurant design: hero slideshow, scroll-driven food gallery, searchable menu, category and vegetarian filters.
+- Original dark glassmorphism restaurant design: hero slideshow, responsive food gallery with multi-direction scroll-reveal motion, premium glassmorphism menu cards, searchable menu, category and vegetarian filters.
 - Cart with quantity controls, delivery/pickup/dine-in selection and cash order requests.
 - Table reservation form and WhatsApp contact handoff.
 - Vite builds the supplied HTML entry point and bundles Firebase Web SDK imports.
