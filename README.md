@@ -13,7 +13,7 @@ A responsive, mobile-first Bengali restaurant website for Padma Restaurant, Muks
 - Firebase Authentication Email/Password for administrator sign-in.
 - Firestore live menu and public restaurant settings.
 - Firestore order and reservation submissions with server timestamps.
-- Admin UID allow-list in `admins/{UID}`; public users cannot read orders/reservations or write admin/menu/settings data.
+- Admin dashboard access is based on Firebase Authentication sign-in; no separate `admins/{UID}` Firestore document is required. Only owner-created accounts should exist; keep public sign-up disabled. Public users cannot read orders/reservations or write admin/menu/settings data.
 - Firebase Storage is not used. Menu images accept HTTPS URLs; optional Cloudinary unsigned uploads are supported.
 
 ## Local development
@@ -26,8 +26,8 @@ Configure the `VITE_FIREBASE_*` values in `.env.local` (see `.env.example`). Clo
 ## First-time Firebase setup
 1. Enable Email/Password in Firebase Authentication.
 2. Publish `firestore.rules` to Firestore.
-3. Create the owner's account in Authentication.
-4. Create `admins/{UID}` in Firestore with `role: "owner"` and `active: true`.
+3. Create administrator accounts manually in Firebase Authentication (Email/Password); do not add public sign-up to the website.
+4. Publish the current `firestore.rules` file.
 5. Sign in to the Admin dashboard and use **Publish starter menu** if the Firestore menu collection is empty.
 6. Replace sample menu items/prices and confirm the restaurant's contact details and hours.
 
