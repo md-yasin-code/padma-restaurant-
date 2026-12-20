@@ -5,6 +5,8 @@ A responsive restaurant website concept for Padma Restaurant, Muksudpur, Dohar, 
 ## Stack
 - React + TypeScript + Vite
 - Tailwind CSS setup with custom responsive styling
+- Firebase Authentication and Cloud Firestore
+- Cloudinary image uploads (optional free-tier image hosting; no Firebase Storage)
 - Lucide icons
 
 ## Run locally
@@ -26,5 +28,6 @@ Menu items, prices, food photography, opening hours and restaurant details are p
 
 ## Next milestones
 1. Verify restaurant identity, contact details, menu, prices, hours, photos and delivery area.
-2. Add Firebase Authentication, Firestore data model and protected admin dashboard.
-3. Add order/reservation management, validation, security rules, tests and deployment configuration.
+2. Configure Firebase Authentication and Firestore rules in the Firebase Console.
+3. Configure Cloudinary's free unsigned image upload preset if admin image uploads are needed.
+4. Verify real menu data and run end-to-end order/reservation tests.
